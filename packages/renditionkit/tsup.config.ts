@@ -13,7 +13,9 @@ export default defineConfig({
   target: "node20",
   platform: "node",
   bundle: true,
-  splitting: false,
+  // Entry points must share one copy of core, or `instanceof MediaRejectedError`
+  // fails between them and rejected files are retried.
+  splitting: true,
   sourcemap: true,
   dts: true,
   clean: true,
